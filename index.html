@@ -199,7 +199,7 @@
             left: 31vw;
             width: 68vw;
             padding: 8px 0;
-            font-size: 4.2vw;
+            font-size: 3.8vw;
             font-weight: 500;
             color: #ff9f0a; 
             text-transform: uppercase; 
@@ -348,7 +348,20 @@
         
         <!-- Pravý stĺpec -->
         <div class="ss-right-col">
-            <div id="ss-radio-info" class="weather-details-hide" onpointerdown="event.stopPropagation();" style="pointer-events: auto !important; z-index: 9999 !important;"></div>
+            <div id="ss-radio-info" class="weather-details-hide" onpointerdown="event.stopPropagation();" style="pointer-events: auto !important; z-index: 9999 !important;">
+                <span class="ss-nav-group">
+                    <span class="ss-nav-arrow" onpointerdown="event.stopPropagation(); prepniStanicu('all', -1);" title="Predchádzajúca zo všetkých"><i class="fa-solid fa-angles-left"></i></span>
+                    <span class="ss-nav-arrow ss-fav-arrow" onpointerdown="event.stopPropagation(); prepniStanicu('fav', -1);" title="Predchádzajúca obľúbená"><i class="fa-solid fa-backward-step"></i></span>
+                </span>
+                <span id="ss-radio-center" class="ss-radio-center" onpointerdown="event.stopPropagation(); stopRadio();">
+                    <small style="font-size: 0.85em; opacity: 0.65; text-transform: none;">zapni</small>
+                    <i class="fa-solid fa-power-off" style="color: #555; font-size: 0.8em; margin-left: 10px;"></i>
+                </span>
+                <span class="ss-nav-group">
+                    <span class="ss-nav-arrow ss-fav-arrow" onpointerdown="event.stopPropagation(); prepniStanicu('fav', 1);" title="Ďalšia obľúbená"><i class="fa-solid fa-forward-step"></i></span>
+                    <span class="ss-nav-arrow" onpointerdown="event.stopPropagation(); prepniStanicu('all', 1);" title="Ďalšia zo všetkých"><i class="fa-solid fa-angles-right"></i></span>
+                </span>
+            </div>
             
             <div id="time" class="weather-details-hide">
                 <span id="h-part" class="hours-part">00</span>
@@ -1156,7 +1169,30 @@
         let lastRadioUrl = "";
         let lastRadioElement = null;
         let lastRadioType = "";
+		
+		function prepniStanicu(rezim, smer) {
+            const zoznam = (rezim === 'fav')
+                ? slotFavoritesMain
+                    .map(id => DATABASE.find(d => d.id === id))
+                    .filter(item => item && item.id !== 'spotify' && item.url)
+                : DATABASE.filter(item => item && item.id !== 'spotify' && item.url);
 
+            if (!zoznam.length) return;
+
+            const aktualneId = (currentPlayingType && currentPlayingType !== 'settings' && currentPlayingType !== 'spotify')
+                ? currentPlayingType
+                : lastRadioType;
+
+            const idx = zoznam.findIndex(item => item.id === aktualneId);
+            const dalsiIdx = (idx === -1)
+                ? (smer > 0 ? 0 : zoznam.length - 1)
+                : (idx + smer + zoznam.length) % zoznam.length;
+
+            const vybrana = zoznam[dalsiIdx];
+            if (vybrana) {
+                playRadio(vybrana.url, null, vybrana.id);
+            }
+        }
         function playRadio(url, element, type) {
             if(document.getElementById('settings-container')) document.getElementById('settings-container').style.display = 'none';
             if(document.getElementById('time')) document.getElementById('time').style.display = 'flex';
@@ -1186,7 +1222,7 @@
             const volPanel = document.getElementById('volumePanel');
             if (volPanel) volPanel.style.display = 'flex';
             
-            const radioInfoEl = document.getElementById('ss-radio-info');
+            const radioInfoEl = document.getElementById('ss-radio-center');
             if (radioInfoEl) {
                 radioInfoEl.innerHTML = `${type.toUpperCase()} <i class="fa-solid fa-power-off" style="color: #eb0028; font-size: 0.8em; margin-left: 12px;"></i>`;
             }
@@ -1213,7 +1249,7 @@
                 
                 resetIdleTimer(false);
                 
-                const radioInfoEl = document.getElementById('ss-radio-info');
+                const radioInfoEl = document.getElementById('ss-radio-center');
                 if (radioInfoEl) radioInfoEl.innerHTML = `<small style="font-size: 0.85em; opacity: 0.65; text-transform: none;">zapni</small> <i class="fa-solid fa-power-off" style="color: #555; font-size: 0.8em; margin-left: 10px;"></i>`;   
             }
             else if (nastaveniaSuOtvorene) {
@@ -1400,7 +1436,7 @@
                 lastRadioUrl = savedRadioUrl;
                 lastRadioType = savedRadioType;
                 
-                const radioInfoEl = document.getElementById('ss-radio-info');
+                const radioInfoEl = document.getElementById('ss-radio-center');
                 if (radioInfoEl) radioInfoEl.innerHTML = `<small style="font-size: 0.85em; opacity: 0.65; text-transform: none;">zapni</small> <i class="fa-solid fa-power-off" style="color: #555; font-size: 0.8em; margin-left: 10px;"></i>`;
             }
         });
