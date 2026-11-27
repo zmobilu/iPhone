@@ -113,6 +113,26 @@
                   transform: scaleY(1.05); transform-origin: center; cursor: pointer; }
         .hours-part { font-weight: 500; color: #ffffff; } 
         .minutes-part { font-weight: 500; color: #ffffff; margin-left: 5px; } 
+		.time-colon {
+            display: inline-flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            height: 0.44em;
+            width: 0.04em;
+            margin: 0 0.015em;
+            flex-shrink: 0;
+        }
+        .time-colon i {
+            display: block;
+            width: 0.055em;
+            height: 0.05em;
+            background-color: #ffffff;
+            border-radius: 50%;
+        }
+        body.full-night-mode .time-colon i {
+            background-color: var(--night-color) !important;
+        }
         .red-digit { color: #eb0028 !important; } 
         .blue-digit { color: #307CEB !important; }
         
@@ -296,6 +316,7 @@
             
             <div id="time" class="weather-details-hide">
                 <span id="h-part" class="hours-part">00</span>
+				<span class="time-colon" aria-hidden="true"><i></i><i></i></span>
                 <span id="m-part" class="minutes-part">00</span> 
             </div>
             
