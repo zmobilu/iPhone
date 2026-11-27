@@ -193,80 +193,61 @@
         .name-colleagues { color: #00CED1 !important; }  
         .name-classmates { color: #32CD32 !important; }  
         
-       /* #ss-radio-info {
+       #ss-radio-info {
             position: absolute; 
-			bottom: 26vh; /* bolo 25*/ 
-		/*	left: 35vw; /* bolo 40*/
-		/*	width: 48vw; /* bolo 38*/ 
-		/*	padding: 15px 0; /* Väčšia výška klikateľnej plochy pre prst */
-		/*	font-size: 5.5vw; /* bolo 4.0*/ 
-		/*	font-weight: 500; /* bolo 400*/ 
-			/*color: #ff9f0a; 
-            text-transform: uppercase; 
-			letter-spacing: 2px; 
-			display: none; 
-			justify-content: center; 
-			align-items: center; 
-            pointer-events: auto !important; 
-			z-index: 9999 !important;*/
-        }
-      /*  body.screensaver-mode #ss-radio-info { display: flex !important; }
-        body.weather-details-mode #ss-radio-info { display: none !important; } */
-
-		#ss-radio-info {
-            position: relative;
-            width: 100%;
-            box-sizing: border-box;
-            padding: 2px 1.5vw;
-            margin: 2vh 0 0.5vh 0;  /* 1. číslo (2vh) = odstup od hodín | 3. číslo (0.5vh) = odstup od mesta/teploty */
-            font-size: 3.8vw;
+            bottom: 25vh;
+            left: 31vw;
+            width: 68vw;
+            padding: 8px 0;
+            font-size: 4.2vw;
             font-weight: 500;
-            color: #ff9f0a;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            color: #ff9f0a; 
+            text-transform: uppercase; 
+            letter-spacing: 1.5px; 
+            display: none; 
+            justify-content: space-between; 
+            align-items: center; 
+            box-sizing: border-box;
+            pointer-events: auto !important; 
             z-index: 9999 !important;
         }
+        body.screensaver-mode #ss-radio-info { display: flex !important; }
+        body.weather-details-mode #ss-radio-info { display: none !important; }
 
-        body.screensaver-mode #ss-radio-info {
-            margin: auto 0 0.5vh 0; /* 'auto' = natlačí dole | 3. číslo (1.5vh) = presný odstup nad dátumom *//* <--- tu meníš tretie číslo (1vh, 5vh, 8vh...) */
-            font-size: 4.5vw;
+        .ss-nav-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
         }
-
         .ss-nav-arrow {
-            padding: 4px 12px;
+            padding: 10px 10px;
             cursor: pointer;
             color: #777;
-            font-weight: 400;
             font-size: 0.85em;
             line-height: 1;
-            transition: color 0.15s, transform 0.1s;
-            user-select: none;
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            transition: color 0.15s, transform 0.1s;
         }
-
         .ss-nav-arrow.ss-fav-arrow {
-            color: #aaa;
+            color: #bbb;
         }
-
         .ss-nav-arrow:active {
             color: #ff9f0a;
             transform: scale(0.9);
         }
-
         .ss-radio-center {
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            padding: 10px 6px;
             cursor: pointer;
-            padding: 4px 10px;
             white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
-        body.weather-details-mode #ss-radio-info { display: none !important; }
+		
         .ss-right-col { display: flex; flex-direction: column; justify-content: space-between !important; align-items: center; background: #000; padding: 0; width: 70%; border-left: 1px solid #1a1a1a; }
         .current-weather-group { margin-top: 1vh; text-align: center; display: flex; flex-direction: column; align-items: center;}
         .meteo-icon-large { font-size: 12vw; margin-bottom: 5px; }
