@@ -113,27 +113,32 @@
                   transform: scaleY(1.05); transform-origin: center; cursor: pointer; }
         .hours-part { font-weight: 500; color: #ffffff; } 
         .minutes-part { font-weight: 500; color: #ffffff; margin-left: 5px; } 
+		
+		/* Ultra-kompaktná statická dvojbodka bez vytláčania minút */
 		.time-colon {
-            display: inline-flex;
-            flex-direction: column;
-            justify-content: space-between;
-            align-items: center;
-            align-self: center !important;
-            height: 0.34em;
-            width: 0.06em;
-            margin: 0 0.03em;
+		    display: inline-flex;
+		    flex-direction: column;
+		    justify-content: space-between;
+		    align-items: center;
+		    height: 0.47em;       	/* 2/3 výšky číslic (cap-height je ~0.71em) */
+		    width: 0.05;        		/* Minimálna šírka samotného stĺpca bodiek */
+		    margin: 0.01;     			/* nulový bočný okraj */
+			overflow: visible;
+            position: relative;
             flex-shrink: 0;
-        }
-        .time-colon i {
-            display: block;
-            width: 0.055em;
-            height: 0.055em;
-            background-color: #ffffff;
-            border-radius: 50%;
-        }
-        body.full-night-mode .time-colon i {
-            background-color: var(--night-color) !important;
-        }
+		}
+		
+		.time-colon i {
+		    display: block;
+		    width: 0.055em;       /* Priemer jednej bodky */
+		    height: 0.055em;
+		    background-color: #ffffff;
+		    border-radius: 50%;
+		}
+		
+		body.full-night-mode .time-colon i {
+		    background-color: var(--night-color) !important;
+		}
         .red-digit { color: #eb0028 !important; } 
         .blue-digit { color: #307CEB !important; }
         
